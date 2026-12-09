@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --surface: #111111;
+  --surface-2: #191919;
+  --surface-3: #222222;
+  --line: #303030;
+  --text: #f5f5f5;
+  --muted: #929292;
+  --radius: 22px;
+}
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { min-height: 100vh; }
+button { color: inherit; font: inherit; cursor: pointer; }
+.view { min-height: 100vh; }
+.home-view { display: flex; flex-direction: column; padding: 22px 26px 18px; gap: 16px; }
+.topbar, .module-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
+.brand-mark { width: 46px; height: 46px; object-fit: contain; display: block; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.icon-button, .back-button, .plain-icon { border: 1px solid #292929; background: #171717; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; width: 42px; height: 42px; transition: background .18s, border-color .18s; }
+.icon-button:hover, .back-button:hover, .plain-icon:hover { background: #252525; border-color: #555; }
+.icon-button svg, .back-button svg, .plain-icon svg { width: 19px; height: 19px; stroke-width: 1.7; }
+.map-area { position: relative; flex: 1; min-height: 360px; background: #0d0d0d; border: 1px solid #242424; border-radius: 25px; overflow: hidden; display: grid; place-items: center; }
+.map-placeholder { text-align: center; padding: 24px; }
+.map-placeholder > svg { width: 38px; height: 38px; color: #696969; stroke-width: 1.25; margin-bottom: 14px; }
+.map-placeholder h1 { font-size: clamp(17px, 2vw, 21px); font-weight: 550; margin: 0 0 8px; letter-spacing: -.035em; }
+.map-placeholder p { color: var(--muted); font-size: 13px; margin: 0; }
+.map-filter-button { position: absolute; right: 16px; bottom: 16px; }
+.filter-panel { position: absolute; z-index: 5; right: 16px; bottom: 68px; width: min(290px, calc(100% - 32px)); background: #171717; border: 1px solid #383838; border-radius: 18px; padding: 16px; box-shadow: 0 16px 45px #0009; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 14px; }
+.plain-icon { width: 30px; height: 30px; border: 0; }
+.filter-panel label { display: flex; gap: 10px; align-items: center; color: #d0d0d0; font-size: 13px; padding: 8px 0; }
+.filter-panel input { accent-color: white; }
+.system-dock { align-self: center; width: min(760px, 100%); min-height: 62px; display: flex; align-items: center; justify-content: space-around; gap: 4px; padding: 8px 12px; background: #191919; border: 1px solid #303030; border-radius: 999px; }
+.dock-item { flex: 1 1 0; min-width: 0; height: 42px; border: 0; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0; }
+.dock-item:hover, .dock-item:focus-visible { background: #303030; outline: none; }
+.dock-item svg { display: block; width: 20px; height: 20px; stroke-width: 1.65; }
+.module-view { padding: 22px 26px 40px; }
+.module-topbar { justify-content: flex-start; gap: 16px; border-bottom: 1px solid #202020; padding-bottom: 18px; }
+.module-topbar > .icon-button { margin-left: auto; }
+.back-button { width: 42px; height: 42px; flex: 0 0 42px; }
+.module-heading { display: flex; flex-direction: column; gap: 3px; }
+.eyebrow { font-size: 9px; letter-spacing: .18em; color: #777; }
+.module-heading h1 { margin: 0; font-size: 22px; font-weight: 560; letter-spacing: -.04em; }
+.module-content { width: min(1120px, 100%); margin: 28px auto 0; }
+.module-intro { margin-bottom: 24px; }
+.module-intro p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+.module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.info-card { min-height: 132px; border: 1px solid #292929; border-radius: 19px; background: #111; padding: 18px; }
+.info-card .card-icon { color: #aaa; margin-bottom: 18px; }
+.info-card .card-icon svg { width: 19px; height: 19px; }
+.info-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 550; }
+.info-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.module-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 14px; }
+.search-field { width: min(340px, 100%); border: 1px solid #303030; background: #111; color: white; border-radius: 999px; padding: 11px 15px; outline: none; }
+.search-field:focus { border-color: #777; }
+.action-button { border: 1px solid #eee; color: #090909; background: #f2f2f2; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.action-button:hover { background: #d9d9d9; }
+.empty-state { border: 1px dashed #343434; border-radius: 19px; padding: 34px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+.empty-state svg { width: 25px; height: 25px; color: #777; margin-bottom: 10px; }
+.news-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.news-tab { border: 1px solid #333; background: #141414; color: #aaa; border-radius: 999px; padding: 9px 15px; font-size: 12px; }
+.news-tab.active { background: #eee; color: #090909; border-color: #eee; }
+.notice { border: 1px solid #2d2d2d; background: #111; border-radius: 16px; padding: 14px 16px; color: #aaa; font-size: 12px; line-height: 1.55; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .home-view { padding: 14px 13px 14px; gap: 12px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .icon-button { width: 38px; height: 38px; }
+  .map-area { min-height: 300px; border-radius: 21px; }
+  .system-dock { min-height: 56px; padding: 6px 7px; gap: 1px; }
+  .dock-item { height: 40px; }
+  .dock-item svg { width: 18px; height: 18px; }
+  .module-view { padding: 14px 14px 30px; }
+  .module-content { margin-top: 22px; }
+  .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .info-card { min-height: 124px; padding: 14px; }
+  .module-toolbar { align-items: stretch; flex-direction: column; }
+  .search-field { width: 100%; }
+}
+@media (max-width: 370px) {
+  .system-dock { padding-inline: 4px; }
+  .dock-item svg { width: 17px; height: 17px; }
+  .module-grid { grid-template-columns: 1fr; }
+}

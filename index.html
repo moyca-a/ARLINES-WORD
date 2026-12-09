@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Airline Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <main id="homeView" class="view home-view">
+    <header class="topbar">
+      <img class="brand-mark" src="assets/logo.png" alt="Logo do jogo" />
+      <div class="top-actions">
+        <button class="icon-button" aria-label="Configurações" data-open="settings"><i data-lucide="settings"></i></button>
+        <button class="icon-button" aria-label="Conta" data-open="account"><i data-lucide="user-round"></i></button>
+      </div>
+    </header>
+
+    <section class="map-area" aria-label="Mapa do mundo">
+      <div class="map-placeholder">
+        <i data-lucide="globe-2"></i>
+        <h1>Jogo em desenvolvimento</h1>
+        <p>O mapa ainda não está disponível.</p>
+      </div>
+      <button class="map-filter-button icon-button" id="filterToggle" aria-label="Filtros do mapa">
+        <i data-lucide="sliders-horizontal"></i>
+      </button>
+      <aside class="filter-panel" id="filterPanel" hidden>
+        <div class="panel-heading"><strong>Visualização do mapa</strong><button class="plain-icon" id="filterClose" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+        <label><input type="checkbox" checked> Minhas aeronaves</label>
+        <label><input type="checkbox" checked> Minhas rotas</label>
+        <label><input type="checkbox"> Aeronaves de outras empresas</label>
+        <label><input type="checkbox"> Rotas de outras empresas</label>
+        <label><input type="checkbox" checked> Hubs</label>
+      </aside>
+    </section>
+
+    <nav class="system-dock" aria-label="Sistemas do jogo">
+      <button class="dock-item" data-page="company" aria-label="Companhia" title="Companhia"><i data-lucide="building-2"></i></button>
+      <button class="dock-item" data-page="aircraft" aria-label="Aeronaves" title="Aeronaves"><i data-lucide="plane"></i></button>
+      <button class="dock-item" data-page="routes" aria-label="Rotas" title="Rotas"><i data-lucide="route"></i></button>
+      <button class="dock-item" data-page="hubs" aria-label="Hubs" title="Hubs"><i data-lucide="map-pin"></i></button>
+      <button class="dock-item" data-page="finance" aria-label="Finanças" title="Finanças"><i data-lucide="wallet"></i></button>
+      <button class="dock-item" data-page="news" aria-label="Jornal" title="Jornal"><i data-lucide="newspaper"></i></button>
+      <button class="dock-item" data-page="partnerships" aria-label="Parcerias" title="Parcerias"><i data-lucide="handshake"></i></button>
+      <button class="dock-item" data-page="market" aria-label="Mercado" title="Mercado"><i data-lucide="chart-no-axes-combined"></i></button>
+    </nav>
+  </main>
+
+  <main id="moduleView" class="view module-view" hidden>
+    <header class="module-topbar">
+      <button class="back-button" id="backButton" aria-label="Voltar"><i data-lucide="arrow-left"></i></button>
+      <div class="module-heading">
+        <span class="eyebrow">SISTEMA</span>
+        <h1 id="moduleTitle">Companhia</h1>
+      </div>
+      <button class="icon-button" aria-label="Mais opções"><i data-lucide="more-horizontal"></i></button>
+    </header>
+    <section id="moduleContent" class="module-content"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
